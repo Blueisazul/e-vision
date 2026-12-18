@@ -8,7 +8,24 @@
 }
 @source "../../app.py";
 @layer base {
-  body { color: var(--color-vision-ink); background: var(--color-vision-canvas); }
-  :focus-visible { outline: 3px solid var(--color-vision-accent); outline-offset: 2px; }
-  button, input, textarea, select { border-color: var(--color-vision-border); }
+  :root { color-scheme: light; }
+  body, [data-testid="stAppViewContainer"] { color: var(--color-vision-ink); background: var(--color-vision-canvas); font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  [data-testid="stHeader"] { background: color-mix(in srgb, var(--color-vision-canvas) 92%, transparent); }
+  [data-testid="stMainBlockContainer"] { max-width: 76rem; padding-top: 1.5rem; padding-inline: clamp(1rem, 3vw, 2.5rem); }
+  h1, h2, h3, h4, label, p { color: var(--color-vision-ink); }
+  h1 { letter-spacing: -0.025em; }
+  [data-testid="stCaptionContainer"], [data-testid="stMarkdownContainer"] small { color: var(--color-vision-muted); }
+  [data-testid="stMetric"] { background: white; border: 1px solid var(--color-vision-border); border-radius: .75rem; padding: 1rem; }
+  [data-testid="stExpander"] { background: white; border: 1px solid var(--color-vision-border); border-radius: .75rem; }
+  [data-testid="stTabs"] button[role="tab"] { color: var(--color-vision-muted); border-radius: .5rem .5rem 0 0; }
+  [data-testid="stTabs"] button[role="tab"][aria-selected="true"] { color: var(--color-vision-accent); border-bottom: 2px solid var(--color-vision-accent); }
+  [data-testid="stDataFrame"] { border: 1px solid var(--color-vision-border); border-radius: .65rem; overflow: hidden; }
+  button[kind="primary"] { background: var(--color-vision-accent); border-color: var(--color-vision-accent); color: white; }
+  button[kind="primary"]:hover:not(:disabled) { background: #4228df; border-color: #4228df; }
+  button:active:not(:disabled) { transform: translateY(1px); }
+  button:disabled { opacity: .55; cursor: not-allowed; }
+  input, textarea, [data-baseweb="select"] > div { border-color: var(--color-vision-border) !important; border-radius: .55rem !important; background-color: white !important; }
+  :focus-visible, [data-baseweb="select"]:focus-within, input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px solid var(--color-vision-accent) !important; outline-offset: 2px; }
+  [data-testid="stAlert"] { border-radius: .7rem; }
+  @media (max-width: 640px) { [data-testid="stMainBlockContainer"] { padding-top: .75rem; padding-inline: .75rem; } [data-testid="stTabs"] [role="tablist"] { gap: .2rem; overflow-x: auto; } }
 }

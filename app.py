@@ -79,7 +79,6 @@ st.set_page_config(page_title="Vision", layout="wide")
 TAILWIND=Path(__file__).parent/'static'/'tailwind.css'
 if TAILWIND.exists():
     st.html(f"<style>{TAILWIND.read_text(encoding='utf-8')}</style>")
-st.html("<div class='mx-auto max-w-6xl rounded-xl border border-vision-border bg-white p-4 text-vision-ink shadow-sm'><span class='font-semibold text-vision-accent'>Vision</span><span class='ml-2 text-sm text-vision-muted'>Local research workspace · Evidence-linked analysis</span></div>")
 st.title("Vision")
 st.caption("Análisis descriptivo de investigaciones de productos. La muestra no demuestra demanda, ventas ni rentabilidad.")
 tab_new, tab_history = st.tabs(["Nueva investigación", "Investigaciones"])

@@ -1,0 +1,14 @@
+private-input/
+*.sqlite3
+*.sqlite
+*.db
+*.db-*
+__pycache__/
+.pytest_cache/
+.venv/
+exports/
+backups/
+*.env
+*.env.*
+node_modules/
+static/tailwind.css.map

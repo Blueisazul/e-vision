@@ -1,0 +1,14 @@
+@import "tailwindcss";
+@theme {
+  --color-vision-accent: #533afd;
+  --color-vision-ink: #0a0e19;
+  --color-vision-muted: #7d8ba4;
+  --color-vision-canvas: #f7f8fb;
+  --color-vision-border: #e8eaf0;
+}
+@source "../../app.py";
+@layer base {
+  body { color: var(--color-vision-ink); background: var(--color-vision-canvas); }
+  :focus-visible { outline: 3px solid var(--color-vision-accent); outline-offset: 2px; }
+  button, input, textarea, select { border-color: var(--color-vision-border); }
+}
